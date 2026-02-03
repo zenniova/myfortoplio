@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zenni Wildan Ova | Full-Stack & Automation Developer</title>
+    <meta
+      name="description"
+      content="Portfolio of Zenni Wildan Ova – Full-Stack Developer & Automation, building scalable backend systems, APIs, and automations."
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div data-include="partials/header.html"></div>
+
+    <main>
+      <div data-include="partials/hero.html"></div>
+      <div data-include="partials/services.html"></div>
+      <div data-include="partials/projects.html"></div>
+      <div data-include="partials/experience.html"></div>
+      <div data-include="partials/skills.html"></div>
+      <div data-include="partials/contact.html"></div>
+    </main>
+
+    <div data-include="partials/footer.html"></div>
+
+    <script>
+      // Simple client-side HTML includes for maintainability
+      document.addEventListener("DOMContentLoaded", () => {
+        const includeTargets = document.querySelectorAll("[data-include]");
+
+        includeTargets.forEach((el) => {
+          const src = el.getAttribute("data-include");
+          if (!src) return;
+
+          fetch(src)
+            .then((res) => res.text())
+            .then((html) => {
+              el.innerHTML = html;
+
+              // After footer is injected, set year automatically
+              if (src.includes("footer.html")) {
+                const yearEl = document.getElementById("year");
+                if (yearEl) {
+                  yearEl.textContent = new Date()
+                    .getFullYear()
+                    .toString();
+                }
+              }
+            })
+            .catch((err) => {
+              console.error("Error including", src, err);
+            });
+        });
+      });
+    </script>
+  </body>
+</html>
+
